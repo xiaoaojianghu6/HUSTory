@@ -1,0 +1,58 @@
+# HUSTory 发布视频
+
+成片：[`docs/video/hustory-launch.mp4`](../docs/video/hustory-launch.mp4)。1920×1080、60fps、56 秒、120 BPM（每拍 15 帧）、无旁白。
+
+画面里的地图、楼栋、地标、路线、故事、头像、印章、界面全部是产品真实资产与真实数据（从运行中的服务拉取），不是另画一套。视频层只加了动感大字、探索层级面板、印章托盘和收尾画面。
+
+## 结构
+
+| 路径 | 作用 |
+| --- | --- |
+| `video/launch/timeline.js` | 唯一时间轴：分段、镜头落点、盖章、点赞等事件时刻 |
+| `video/launch/core.js` `world.js` `ui.js` `vfx.js` `main.js` | 合成页：确定性 `window.render(t)`，任何一帧都能单独重现 |
+| `video/launch/index.html` `comp.css` | 舞台（1280×720 逻辑尺寸，按 1.5 倍出 1080p），直接 link 产品的 `/game/styles/*.css` |
+| `video/launch/assets/` | 2× 地形与植被、矢量楼栋、标签层（由地图生成器额外输出） |
+| `video/launch/data.json` `data.js` | 从服务拉到的真实地点、故事、路线 |
+| `video/audio/synth.py` | 配乐与音效（numpy/scipy 合成，事件与时间轴对齐） |
+| `video/render.mjs` `blend.py` | 静态服务 + Playwright 逐帧截图（甩镜帧做多重采样平均成运动模糊） |
+| `video/encode.sh` | 帧序列 + 配乐 → H.264/AAC，BT.601 全范围转 BT.709 有限范围 |
+| `video/fetch-data.mjs` `build-icons.mjs` `subset-fonts.py` | 拉数据、生成图标表、字体子集化 |
+
+## 分镜
+
+| 时间 | 内容 |
+| --- | --- |
+| 0–8s | 钩子：你的校园有多大？733 栋楼 · 3045 段路；放大一点，楼就长出来 |
+| 8–16s | 镜头越过四个层级，学院教学楼 → 宿舍 → 食堂运动场 → 其余，共 590 栋逐栋长出 |
+| 16–24s | 地标巡礼：南大门、毛泽东像、校史馆、青年园、爱因斯坦广场，逐一盖章 |
+| 24–32s | 跟着松鼠沿真实路线从中心操场走到南大门（739 米），到达盖章「足迹 +1」 |
+| 32–40s | 写故事：发布「南大门的第一天」，获赞超过上一任，成为占领者 |
+| 40–48s | 被看见：地图上冒出别人的故事，有人路过点赞，足迹一路点亮 |
+| 48–56s | 手账收尾：HUSTory · 把校园走成你的故事 |
+
+## 复现
+
+```bash
+pnpm db:reset && pnpm start --port 3100      # 数据源
+node video/fetch-data.mjs                     # → video/launch/data.json + data.js
+GAME_VIDEO_DIR=video/launch/assets node scripts/game/build-map.mjs   # 2× 素材与矢量楼栋（默认产物不变）
+node video/build-icons.mjs
+python3 video/audio/synth.py                  # → video/audio/bgm.wav（未纳入版本库）
+python3 video/subset-fonts.py                 # 字体瘦身（改过文案后要重跑）
+node video/render.mjs --frames /tmp/vrender/frames --from 0 --to 56 --fps 60 --scale 1.5 --timeout 10000 --maxage 25 --resume 1
+bash video/encode.sh /tmp/vrender/frames /tmp/vrender/bgm-norm.wav docs/video/hustory-launch.mp4
+```
+
+单帧检查：`node video/render.mjs --stills 8.5,30.2 --out /tmp/vshots`。
+
+## 踩过的坑
+
+- **页面开久后截图会卡死**：无头 Chromium 页面存活 45–56 秒后 `page.screenshot` 偶发不返回，与画面内容无关。`--maxage 25` 每 25 秒主动重开页面，另有单帧超时与重试兜底。
+- **不要并行渲染**：多进程同时抓帧比单进程慢三倍（软件光栅互相抢核）。
+- **中文路径**：`new URL(import.meta.url).pathname` 会做百分号编码，静态服务根目录要改用 `fileURLToPath`。
+- **渲染期间不要改 `video/launch/*`**：页面每 25 秒重载一次，会读到改动导致前后帧不一致。
+- **JPEG 帧的色彩范围**：抓帧是 BT.601 全范围，编码时转 BT.709 有限范围并打标，否则播放器偏色。
+
+## 素材与许可
+
+字体均为 SIL OFL 1.1，许可证在 `video/launch/fonts/OFL-*.txt`：Noto Sans SC、缝合像素字体（Fusion Pixel）、得意黑（Smiley Sans）。其余画面资产来自本仓库的地图生成器与 `public/game/`。

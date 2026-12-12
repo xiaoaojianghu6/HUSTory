@@ -1,0 +1,117 @@
+/* 发布视频合成专用样式。
+   产品样式（/game/styles/*.css）全部照用，这里只做三件事：
+   1) 把舞台固定成 1280×720（抓帧时 deviceScaleFactor=1.5 → 1920×1080）；
+   2) 关掉所有 CSS 动画/过渡——画面必须只由 window.render(t) 决定；
+   3) 视频自己的层（#vfx：动感大字、层级 HUD、印章托盘、收尾画面）。 */
+
+@font-face { font-family: "VNoto"; src: url("/video/launch/fonts/NotoSansSC-VF.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "VPixel"; src: url("/video/launch/fonts/fusion-pixel-12px-proportional-zh_hans.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "VSmiley"; src: url("/video/launch/fonts/SmileySans-Oblique.ttf") format("truetype"); font-display: block; }
+
+:root {
+  --v-cream: #fff5df;
+  --v-paper: #fff9ec;
+  --v-ink: #403024;
+  --v-brown: #795039;
+  --v-coral: #fa747a;
+  --v-teal: #279d91;
+  --v-gold: #edb74a;
+}
+
+html, body { margin: 0; padding: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--v-cream); }
+body *, body *::before, body *::after { animation: none !important; transition: none !important; }
+button { font: inherit; color: inherit; }
+
+.game-root { position: fixed; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; background: var(--v-cream); }
+.app-shell { width: 1280px; height: 720px; min-height: 0; }
+.map-viewport { width: 1280px; height: 720px; background: #c2d9e6; }
+.map-world { width: 2046px; height: 1233px; will-change: transform; }
+.campus-map, .veg-layer { width: 2046px !important; height: 1233px !important; image-rendering: auto; }
+#bdLayer { z-index: 3; }
+#labelLayer { z-index: 4; }
+#routeLayer { z-index: 7; }
+#pins { z-index: 8; }
+.bd, .bds { opacity: 0; }
+.bd, .bd-mark { will-change: transform, opacity; }
+#labelLayer text.lbl { transition: none; }
+
+/* ---------- 松鼠（导航吉祥物） ---------- */
+.walker-anchor { position: absolute; width: 0; height: 0; pointer-events: none; }
+.walker-body { position: absolute; left: -22px; bottom: 0; width: 44px; transform: scale(var(--inverse-scale, 1)); transform-origin: 50% 100%; }
+.walker-shadow { position: absolute; left: 4px; bottom: -4px; width: 36px; height: 10px; border-radius: 50%; background: rgba(58, 44, 30, .3); }
+.walker-sprite { position: absolute; left: 0; bottom: 0; width: 44px; height: 69px; image-rendering: pixelated; filter: drop-shadow(0 2px 0 rgba(58, 44, 30, .28)); }
+
+/* ---------- 视频层 ---------- */
+#vfx { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 200; pointer-events: none; overflow: hidden; font-family: "VNoto", "PingFang SC", sans-serif; color: var(--v-ink); }
+#vfx .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 190px rgba(46, 34, 22, .30); }
+#vfx .flash { position: absolute; inset: 0; background: #fff8e6; opacity: 0; }
+
+/* 动感大字：奶油字 + 棕色描边 + 硬阴影（产品的像素面板语言） */
+.cap { position: absolute; left: 0; top: 0; white-space: nowrap; text-align: center; font-weight: 900; line-height: 1.12; letter-spacing: .04em; color: var(--v-cream); }
+.cap span { display: block; -webkit-text-stroke: .09em var(--v-ink); paint-order: stroke fill; text-shadow: 0 .06em 0 var(--v-ink), 0 .12em 0 rgba(64, 48, 36, .30); transform-origin: 50% 62%; }
+.cap span em { font-style: normal; color: #ffd76a; }
+.cap span i { font-style: normal; color: #ff9a9f; }
+.cap .sub { font-size: .36em; letter-spacing: .14em; -webkit-text-stroke-width: .2em; text-shadow: 0 .1em 0 var(--v-ink); margin-top: .25em; }
+.cap .bar { position: absolute; left: 50%; bottom: -.3em; height: .1em; background: var(--v-coral); border: .03em solid var(--v-ink); border-radius: .05em; transform: translateX(-50%); }
+
+/* P2 探索层级 HUD */
+.v-hud { position: absolute; left: 28px; bottom: 28px; width: 262px; padding: 13px 15px 12px; border: 3px solid var(--v-brown); border-radius: 9px; background: var(--v-paper); box-shadow: 0 4px 0 #7b533a; transform-origin: 0 100%; }
+.v-hud h4 { margin: 0 0 7px; font-size: 14px; letter-spacing: 3px; color: var(--v-brown); }
+.v-hud ul { list-style: none; margin: 0; padding: 0; }
+.v-hud li { display: flex; align-items: center; gap: 9px; height: 28px; font-size: 15px; font-weight: 700; color: #b9a98e; }
+.v-hud li i { width: 15px; height: 15px; border: 2px solid #b9a98e; border-radius: 3px; flex: none; }
+.v-hud li b { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 14px; }
+.v-hud li.on { color: var(--v-ink); }
+.v-hud li.on i { border-color: var(--v-ink); }
+.v-hud .total { margin-top: 7px; padding-top: 8px; border-top: 2px dashed #d5bb91; display: flex; align-items: baseline; justify-content: space-between; font-size: 14px; color: var(--v-brown); }
+.v-hud .total b { font-size: 26px; font-weight: 900; color: var(--v-ink); font-variant-numeric: tabular-nums; }
+
+/* P3/P4 印章托盘 */
+.v-tray { position: absolute; left: 50%; bottom: 24px; display: flex; gap: 12px; padding: 10px 16px 9px; border: 3px solid var(--v-brown); border-radius: 9px; background: var(--v-paper); box-shadow: 0 4px 0 #7b533a; transform-origin: 50% 100%; }
+.v-tray .slot { width: 84px; text-align: center; }
+.v-tray .slot .st { width: 58px; height: 58px; margin: 0 auto 3px; }
+.v-tray .slot .st svg { width: 58px; height: 58px; display: block; }
+.v-tray .slot span { font-size: 13px; font-weight: 700; color: #5b4634; }
+.v-tray .slot.gold .st { filter: drop-shadow(0 0 0 #edb74a); }
+
+/* 盖章瞬间的冲击环 */
+.v-ring { position: absolute; border: 5px solid #fff3c9; border-radius: 50%; box-shadow: 0 0 0 3px rgba(64, 48, 36, .55); opacity: 0; }
+
+/* 收尾画面 */
+.v-logo { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, #fffaf0 0%, #fff2d4 62%, #ffe4b4 100%); }
+.v-logo .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(121, 80, 57, .07) 2px, transparent 2px), linear-gradient(90deg, rgba(121, 80, 57, .07) 2px, transparent 2px); background-size: 32px 32px; }
+.v-logo .left { position: absolute; left: 96px; top: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.v-logo .word { font-family: "VPixel", "VNoto", sans-serif; font-size: 168px; line-height: 1; color: var(--v-ink); letter-spacing: .02em; text-shadow: 6px 6px 0 var(--v-gold), 12px 12px 0 rgba(64, 48, 36, .16); transform-origin: 0 60%; }
+.v-logo .word b { color: var(--v-coral); font-weight: 400; }
+.v-logo .tag { margin-top: 30px; font-size: 50px; font-weight: 900; letter-spacing: .14em; color: var(--v-ink); transform-origin: 0 60%; }
+.v-logo .sub { margin-top: 16px; font-size: 28px; font-weight: 700; letter-spacing: .2em; color: var(--v-brown); }
+.v-logo .sub b { color: var(--v-coral); font-weight: 900; }
+.v-logo .en { margin-top: 14px; font-family: "VSmiley", "VNoto", sans-serif; font-size: 36px; color: var(--v-teal); letter-spacing: .04em; }
+.v-logo .chip { margin-top: 30px; align-self: flex-start; padding: 6px 14px; border: 2px solid var(--v-brown); border-radius: 6px; background: var(--v-paper); font-size: 16px; font-weight: 700; letter-spacing: .12em; color: var(--v-brown); box-shadow: 0 3px 0 #7b533a; }
+
+/* 足迹卡（分享物） */
+.v-card { position: absolute; left: 846px; top: 108px; width: 320px; height: 500px; border: 4px solid var(--v-brown); border-radius: 12px; background: var(--v-cream); box-shadow: 0 8px 0 #7b533a, 0 30px 60px rgba(64, 48, 36, .28); overflow: hidden; transform-origin: 50% 100%; }
+.v-card .hd { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--v-coral); border-bottom: 4px solid var(--v-brown); color: #fff; font-weight: 900; font-size: 20px; letter-spacing: .1em; }
+.v-card .hd small { font-size: 12px; letter-spacing: .12em; font-weight: 700; }
+.v-card .who { display: flex; align-items: center; gap: 12px; padding: 14px 16px 10px; }
+.v-card .who .av { width: 54px; height: 60px; display: grid; place-items: center; }
+.v-card .who .av svg { width: 54px; height: 60px; }
+.v-card .who strong { display: block; font-size: 22px; letter-spacing: .06em; }
+.v-card .who small { display: inline-block; margin-top: 4px; padding: 2px 8px; border: 2px solid #e4ae41; border-radius: 4px; background: #a24a31; color: #ffdf8a; font-size: 12px; font-weight: 700; }
+.v-card .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 16px; padding: 9px 0; border: 2px solid #b79764; border-radius: 6px; background: #f3dfaf; text-align: center; }
+.v-card .stats b { display: block; font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.v-card .stats span { font-size: 11px; color: var(--v-brown); }
+.v-card .stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px 16px 8px; }
+.v-card .stamps div { aspect-ratio: 1; display: grid; place-items: center; }
+.v-card .stamps svg { width: 100%; height: 100%; }
+.v-card .ft { position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 16px; border-top: 2px dashed #d5bb91; display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--v-brown); letter-spacing: .08em; }
+.v-mascot { position: absolute; left: 786px; top: 430px; width: 96px; height: 150px; image-rendering: pixelated; filter: drop-shadow(0 4px 0 rgba(64, 48, 36, .25)); transform-origin: 50% 100%; }
+
+/* 手账在视频里放宽一些（产品默认 620px） */
+.modal-card.journal-card { width: 820px; max-height: 650px; }
+.journal-cover { min-height: 118px; background: url("/game/assets/profile-campus.webp") center 60% / cover; }
+.journal-pages { padding: 14px 18px 16px; gap: 16px; }
+.journal-card .journal-stamp { min-height: 62px; }
+.ps-dist { display: flex; align-items: center; gap: 5px; margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+.ps-dist svg { width: 16px; height: 16px; }
+#storyList { display: flex; flex-direction: column; }

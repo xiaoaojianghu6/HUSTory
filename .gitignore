@@ -20,6 +20,8 @@ campus/annotations.json
 # annotations:export 的产物，人工确认后合并进 pois.yaml 再删
 campus/annotations.export.yaml
 
+# 配乐原始 WAV（约 9 MB，可由 python3 video/audio/synth.py 重新合成）
+video/audio/bgm.wav
 # 人和层的本地数据（含联系方式，不进仓库）
 data/
 # 游戏数据库：本地用 pnpm db:reset 重建，不进仓库

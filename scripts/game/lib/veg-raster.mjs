@@ -163,7 +163,7 @@ export function drawTree(r, kind, x, y, s) {
  * @param {Array<{kind:string,x:number,y:number,s:number}>} items 输出像素坐标（已经是 /SS 的）
  * @param {Array<{x0:number,y0:number,x1:number,y1:number}>} boxes 楼栋包围盒（输出像素）
  */
-export function renderVegetation(items, boxes, width, height) {
+export function renderVegetation(items, boxes, width, height, scale = 1) {
   const back = new Raster(width, height);
   const front = new Raster(width, height);
   const sorted = [...items].sort((a, b) => a.y - b.y);
@@ -171,8 +171,8 @@ export function renderVegetation(items, boxes, width, height) {
   const inFrontOfBuilding = (x, y) => {
     for (const box of boxes) {
       // 只有紧贴楼栋南侧、树冠确实压到墙脚的少数树才算「楼前」（太宽会让楼像埋在树里）
-      if (x < box.x0 - 2 || x > box.x1 + 2) continue;
-      if (y < box.y1 - 1 || y > box.y1 + 5) continue;
+      if (x < box.x0 - 2 * scale || x > box.x1 + 2 * scale) continue;
+      if (y < box.y1 - 1 * scale || y > box.y1 + 5 * scale) continue;
       return true;
     }
     return false;

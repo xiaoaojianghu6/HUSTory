@@ -8,6 +8,10 @@
 >
 > Make campus your HUSTory.
 
+**产品发布视频**（56 秒 · 1080p · 60fps）
+
+[![HUSTory 产品发布视频](docs/video/cover.webp)](docs/video/hustory-launch.mp4)
+
 ---
 
 ## 产品概述
@@ -235,6 +239,7 @@ map-meta.json     投影参数
 - **当前状态与验证记录**：[`docs/STATUS.md`](docs/STATUS.md)
 - **5 分钟演示脚本**：[`docs/DEMO.md`](docs/DEMO.md)
 - **本地搭建与常见问题**：[`docs/SETUP.md`](docs/SETUP.md)
+- **产品发布视频**：[`docs/video/hustory-launch.mp4`](docs/video/hustory-launch.mp4)，制作方式见 [`video/README.md`](video/README.md)
 
 ---
 
