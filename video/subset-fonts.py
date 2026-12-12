@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""按合成页实际用到的字符给三款 OFL 字体瘦身（原地覆盖 video/launch/fonts/*.ttf）。
+"""按合成页实际用到的字符给三款 OFL 字体瘦身，写到 video/launch/fonts/。
 
-用法：python3 video/subset-fonts.py [--dry]
+用法：python3 video/subset-fonts.py [--src 原始字体目录] [--dry]
 原始字体在 https://github.com/notofonts/noto-cjk 、TakWolf/fusion-pixel-font 、
 atelier-anchor/smiley-sans 下载，许可证见同目录 OFL-*.txt。
 改了大字或界面文案后要重跑，否则缺字会回退到系统字体。
+注意：已经瘦过身 的字体不能再补字，所以重跑时要用 --src 指到原始字体。
 """
 import pathlib
 import sys
@@ -30,17 +31,21 @@ def used_chars() -> str:
 
 def main() -> None:
     dry = "--dry" in sys.argv
+    src = ROOT / "fonts"
+    if "--src" in sys.argv:
+        src = pathlib.Path(sys.argv[sys.argv.index("--src") + 1]).expanduser()
     text = used_chars()
-    print(f"{len(text)} chars")
+    print(f"{len(text)} chars，源目录 {src}")
     for name in FONTS:
-        path = ROOT / "fonts" / name
-        before = path.stat().st_size
+        source = src / name
+        target = ROOT / "fonts" / name
+        before = source.stat().st_size
         opts = subset.Options()
         opts.layout_features = ["*"]
         opts.notdef_outline = True
         opts.name_IDs = ["*"]
         opts.name_languages = ["*"]
-        font = subset.load_font(str(path), opts)
+        font = subset.load_font(str(source), opts)
         cmap = font.getBestCmap()
         missing = sorted({c for c in text if ord(c) not in cmap and c != " "})
         if missing:
@@ -51,8 +56,8 @@ def main() -> None:
         if dry:
             print(f"  {name}: {before} bytes -> (dry)")
             continue
-        subset.save_font(font, str(path), opts)
-        print(f"  {name}: {before} -> {path.stat().st_size} bytes")
+        subset.save_font(font, str(target), opts)
+        print(f"  {name}: {before} -> {target.stat().st_size} bytes")
 
 
 if __name__ == "__main__":
