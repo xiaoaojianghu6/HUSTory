@@ -14,6 +14,8 @@
 
 [![HUSTory 产品发布视频](docs/video/cover.webp)](docs/video/hustory-launch.mp4)
 
+▶ 点封面播放；也可以直接打开 [`hustory-launch.mp4`](docs/video/hustory-launch.mp4)，GitHub 会内嵌播放器。
+
 ---
 
 ## 产品概述
