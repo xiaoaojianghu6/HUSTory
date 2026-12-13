@@ -2,7 +2,9 @@
 
 ![HUSTory 产品发布海报](docs/screenshots/poster.webp)
 
-> **HUSTory** = HUST + history。
+[A4 打印版海报（PDF）](docs/poster/hustory-poster-a4.pdf) · [源码与部署指南](#快速开始)
+
+> **HUSTory** = HUST + Story。
 > 游戏化探索，留下你的足迹，分享你的故事。
 > HUSTory，属于 HUSTer 的 Story。
 >
