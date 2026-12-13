@@ -1,6 +1,6 @@
 # HUSTory · 把校园走成你的故事
 
-![HUSTory 产品发布海报](docs/screenshots/poster.webp)
+![HUSTory 产品发布海报](docs/screenshots/poster-a4.webp)
 
 [A4 打印版海报（PDF）](docs/poster/hustory-poster-a4.pdf) · [源码与部署指南](#快速开始)
 

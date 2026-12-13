@@ -1,7 +1,7 @@
 # HUSTory A4 产品海报
 
 - 打印版：`hustory-poster-a4.pdf`，单页，210 × 297 mm。
-- 发布图：`../screenshots/poster.png`，2480 × 3508 px（A4 / 300dpi）；`poster.webp` 用于 README。
+- 发布图：`../screenshots/poster.png`，2480 × 3508 px（A4 / 300dpi）；`poster-a4.webp` 用于 README。
 - 二维码指向公开仓库的本地运行指南：`https://github.com/xiaoaojianghu6/HUSTory#本地运行`。当前没有公网试玩地址，因此不虚构「在线体验」链接。
 - 海报正文依次回答：产品是什么、解决什么问题、怎么解决问题。品牌统一为 **HUST + Story**。
 
