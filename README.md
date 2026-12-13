@@ -2,11 +2,19 @@
 
 ![HUSTory 产品发布海报](docs/screenshots/poster.webp)
 
-> **HUSTory** = HUST + history。
+[A4 打印版海报（PDF）](docs/poster/hustory-poster-a4.pdf) · [源码与部署指南](#快速开始)
+
+> **HUSTory** = HUST + Story。
 > 游戏化探索，留下你的足迹，分享你的故事。
 > HUSTory，属于 HUSTer 的 Story。
 >
 > Make campus your HUSTory.
+
+**产品发布视频**（56 秒 · 1080p · 60fps）
+
+[![HUSTory 产品发布视频](docs/video/cover.webp)](docs/video/hustory-launch.mp4)
+
+▶ 点封面播放；也可以直接打开 [`hustory-launch.mp4`](docs/video/hustory-launch.mp4)，GitHub 会内嵌播放器。
 
 ---
 
@@ -235,6 +243,7 @@ map-meta.json     投影参数
 - **当前状态与验证记录**：[`docs/STATUS.md`](docs/STATUS.md)
 - **5 分钟演示脚本**：[`docs/DEMO.md`](docs/DEMO.md)
 - **本地搭建与常见问题**：[`docs/SETUP.md`](docs/SETUP.md)
+- **产品发布视频**：[`docs/video/hustory-launch.mp4`](docs/video/hustory-launch.mp4)，制作方式见 [`video/README.md`](video/README.md)
 
 ---
 

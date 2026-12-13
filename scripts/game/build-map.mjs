@@ -1310,6 +1310,36 @@ fs.writeFileSync(
   ),
 );
 
+// ───────────────────────── 视频用资产（可选，不影响默认产物） ─────────────────────────
+// GAME_VIDEO_DIR=video/launch/assets 时额外输出：2× 地形与植被、逐栋矢量楼栋、标签层副本。
+// 用途：发布视频需要慢速推拉时不出现像素爬动，并让楼栋能一栋一栋从树里弹出来。
+const VIDEO_DIR = process.env.GAME_VIDEO_DIR;
+if (VIDEO_DIR) {
+  fs.mkdirSync(VIDEO_DIR, { recursive: true });
+  const hi = R.data.slice();
+  for (let i = 0; i < hi.length; i += 4) {
+    const p = PALETTE[nearest(hi[i], hi[i + 1], hi[i + 2])];
+    hi[i] = p[0];
+    hi[i + 1] = p[1];
+    hi[i + 2] = p[2];
+    hi[i + 3] = 255;
+  }
+  fs.writeFileSync(path.join(VIDEO_DIR, "terrain@2x.png"), encodePNG(IW, IH, hi));
+  const vegHi = renderVegetation(
+    veg.items.map((it) => ({ kind: it.kind, x: it.px * SS, y: it.py * SS, s: it.sc * SS })),
+    bdBoxes,
+    IW,
+    IH,
+    SS,
+  );
+  fs.writeFileSync(path.join(VIDEO_DIR, "veg-back@2x.png"), vegHi.back);
+  fs.writeFileSync(path.join(VIDEO_DIR, "veg-front@2x.png"), vegHi.front);
+  const vector = `${svgHeader}<g id="bd-shadow">${shadowItems.map((it) => it.v).join("")}</g><g id="world">${bdItems.map((it) => it.v).join("")}</g></svg>`;
+  fs.writeFileSync(path.join(VIDEO_DIR, "buildings-vector.svg"), vector);
+  fs.copyFileSync(path.join(OUT_MAP, "buildings.svg"), path.join(VIDEO_DIR, "labels.svg"));
+  console.log(`视频资产 → ${VIDEO_DIR}：terrain@2x ${vegKb(path.join(VIDEO_DIR, "terrain@2x.png"))} · veg-back@2x ${vegKb(path.join(VIDEO_DIR, "veg-back@2x.png"))} · veg-front@2x ${vegKb(path.join(VIDEO_DIR, "veg-front@2x.png"))} · buildings-vector.svg ${vegKb(path.join(VIDEO_DIR, "buildings-vector.svg"))}`);
+}
+
 // ───────────────────────── 报告 ─────────────────────────
 const kb = (f) => `${Math.round(fs.statSync(f).size / 1024)}KB`;
 console.log(`画布 ${WIDTH}×${HEIGHT}（内部 ${IW}×${IH}）· ${((Date.now() - t0) / 1000).toFixed(1)}s`);
