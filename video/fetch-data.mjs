@@ -16,8 +16,8 @@ const get = async (p) => {
 const boot = await get("/api/game/bootstrap");
 const meta = JSON.parse(fs.readFileSync(path.join(here, "../public/game/data/map-meta.json"), "utf8"));
 const KEY = [
-  "south-gate", "mao-statue", "museum", "youth-park", "einstein", "field", "library", "east9",
-  "gym", "west12", "south1", "yujia-hill", "yujia-lake", "zuiwan", "pool", "yifu",
+  "south-gate", "zuiwan", "museum", "youth-park", "einstein", "field", "library", "east9",
+  "gym", "west12", "south1", "yujia-hill", "yujia-lake", "pool", "yifu",
 ];
 const details = {};
 for (const id of KEY) {

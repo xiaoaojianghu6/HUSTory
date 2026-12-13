@@ -13,7 +13,7 @@ window.TL = {
   // P3 地标巡礼：每拍甩到一个地标，下一拍盖章
   shots: [
     { id: "south-gate", arrive: 16.0, stamp: null },
-    { id: "mao-statue", arrive: 17.0, stamp: 17.5 },
+    { id: "zuiwan", arrive: 17.0, stamp: 17.5 },
     { id: "museum", arrive: 18.0, stamp: 18.5 },
     { id: "youth-park", arrive: 19.0, stamp: 19.5 },
     { id: "einstein", arrive: 20.0, stamp: 20.5 },

@@ -41,11 +41,11 @@
 
     // 大字
     X.caps = CAPS.map((c) => {
-      const el = V.h(`<div class="cap" style="font-size:${c.size}px">${c.lines.map((l) => `<span>${l}</span>`).join('')}<i class="bar"></i></div>`);
+      const el = V.h(`<div class="cap${c.slam ? ' slam' : ''}" style="font-size:${c.size}px">${c.lines.map((l) => `<span>${l}</span>`).join('')}<i class="tick tick-a"></i><i class="tick tick-b"></i></div>`);
       const nums = [...el.querySelectorAll('em')].filter((e) => /^\d+$/.test(e.textContent));
       c.nums = nums.map((e) => ({ e, n: +e.textContent, txt: e.textContent }));
       c.spans = [...el.querySelectorAll('span')];
-      c.bar = el.querySelector('.bar');
+      c.ticks = [...el.querySelectorAll('.tick')];
       el.style.display = 'none';
       root.append(el);
       return { ...c, el };
@@ -135,19 +135,36 @@
         continue;
       }
       c.el.style.display = '';
-      const u = (t - c.a) / 0.3;
-      const out = V.clamp((c.b - t) / 0.22);
-      const k = c.slam ? V.lerp(2.1, 1, E.out4(V.clamp(u))) : V.lerp(1.08, 1, E.out3(V.clamp(u)));
+      const u = (t - c.a) / (c.slam ? 0.34 : 0.42);
+      const out = V.clamp((c.b - t) / 0.28);
+      const enter = E.out4(V.clamp(u));
+      const dir = c.x < 600 ? -1 : 1;
+      const rest = c.slam ? 1.06 : 1;
+      const k = c.slam ? V.lerp(2.35, rest, enter) : V.lerp(0.9, rest, enter);
       const shake = c.slam ? V.pulse(t, c.a, 0.04, 0.32) : 0;
-      const sx = shake * (V.rng(Math.floor(t * 60) + 3) * 2 - 1) * 7;
+      const sx = shake * (V.rng(Math.floor(t * 60) + 3) * 2 - 1) * 9;
       const sy = shake * (V.rng(Math.floor(t * 60) + 11) * 2 - 1) * 7;
-      const rise = c.slam ? 0 : (1 - E.out4(V.clamp(u))) * 26;
-      c.el.style.transform = `translate(${(c.x + sx).toFixed(2)}px, ${(c.y + sy + rise - (1 - out) * 16).toFixed(2)}px) translate(-50%, -50%) scale(${k.toFixed(4)})`;
-      c.el.style.opacity = (V.clamp(u / 0.45) * out).toFixed(3);
-      // 高亮条从中间向两侧展开
-      const bw = E.out3(V.clamp((t - c.a - 0.18) / 0.34));
-      c.bar.style.width = `${(bw * 100).toFixed(1)}%`;
-      c.bar.style.opacity = out.toFixed(3);
+      const rise = (1 - enter) * (c.slam ? 0 : 42) + (1 - out) * 10;
+      const travel = (1 - E.out3(out)) * 74 * dir;
+      const rotate = c.slam ? V.lerp(-5, 0, enter) + (1 - out) * dir * 2 : V.lerp(2, 0, enter);
+      const skew = (1 - enter) * -6 + (1 - out) * -9 * dir;
+      c.el.style.transform = `translate(${(c.x + sx + travel).toFixed(2)}px, ${(c.y + sy + rise).toFixed(2)}px) translate(-50%, -50%) rotate(${rotate.toFixed(2)}deg) skewX(${skew.toFixed(2)}deg) scale(${k.toFixed(4)})`;
+      c.el.style.opacity = (V.clamp(u / 0.55) * V.clamp(out * 1.5)).toFixed(3);
+      const wipe = (1 - E.out3(out)) * 100;
+      c.el.style.clipPath = out < 1 ? `inset(0 ${(dir > 0 ? 0 : wipe).toFixed(2)}% 0 ${(dir > 0 ? wipe : 0).toFixed(2)}%)` : '';
+      // 入场逐行擦出，出场整块切走；不再使用静止的红色下划线。
+      c.spans.forEach((span, i) => {
+        const line = E.out4(V.clamp((t - c.a - i * 0.065) / 0.34));
+        const lx = (1 - line) * -46 + (1 - out) * dir * (18 + i * 12);
+        span.style.transform = `translateX(${lx.toFixed(2)}px)`;
+        span.style.clipPath = `inset(0 ${((1 - line) * 100).toFixed(2)}% 0 0)`;
+        span.style.opacity = (line * out).toFixed(3);
+      });
+      const tick = E.out3(V.clamp((t - c.a - 0.16) / 0.26));
+      c.ticks.forEach((el, i) => {
+        el.style.opacity = (tick * out).toFixed(3);
+        el.style.transform = `rotate(${45 + (1 - tick) * 90 + (1 - out) * 70}deg) scale(${(tick * (i ? 0.8 : 1)).toFixed(3)})`;
+      });
       if (c.count) {
         const cu = E.out3(V.clamp((t - c.a - 0.1) / 0.7));
         for (const n of c.nums) {

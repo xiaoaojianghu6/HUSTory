@@ -120,8 +120,8 @@
 
     // ---- 手账 ----
     const P = (id) => V.byId[id];
-    const earned = ['south-gate', 'mao-statue', 'museum', 'youth-park', 'einstein'].map((id) => ({ ...P(id), achievement: D.details[id].place.achievement }));
-    const locked = ['yujia-hill', 'yujia-lake', 'zuiwan'].map((id) => P(id));
+    const earned = ['south-gate', 'zuiwan', 'museum', 'youth-park', 'einstein'].map((id) => ({ ...P(id), achievement: D.details[id].place.achievement }));
+    const locked = ['yujia-hill', 'yujia-lake', 'library'].map((id) => P(id));
     const lib = D.stories.library.top;
     U.journal = V.h(`
       <div class="modal-layer" id="journal"><div class="modal-card journal-card">

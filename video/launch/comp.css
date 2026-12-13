@@ -46,13 +46,15 @@ button { font: inherit; color: inherit; }
 #vfx .vignette { position: absolute; inset: 0; box-shadow: inset 0 0 190px rgba(46, 34, 22, .30); }
 #vfx .flash { position: absolute; inset: 0; background: #fff8e6; opacity: 0; }
 
-/* 动感大字：奶油字 + 棕色描边 + 硬阴影（产品的像素面板语言） */
-.cap { position: absolute; left: 0; top: 0; white-space: nowrap; text-align: center; font-weight: 900; line-height: 1.12; letter-spacing: .04em; color: var(--v-cream); }
-.cap span { display: block; -webkit-text-stroke: .09em var(--v-ink); paint-order: stroke fill; text-shadow: 0 .06em 0 var(--v-ink), 0 .12em 0 rgba(64, 48, 36, .30); transform-origin: 50% 62%; }
+/* 动感大字：错版硬阴影 + 斜切冲击底 + 逐行擦入/切出 */
+.cap { position: absolute; left: 0; top: 0; white-space: nowrap; text-align: center; font-weight: 900; line-height: 1.08; letter-spacing: .015em; color: var(--v-cream); isolation: isolate; }
+.cap span { display: block; -webkit-text-stroke: .075em var(--v-ink); paint-order: stroke fill; text-shadow: .035em .035em 0 var(--v-coral), .075em .075em 0 var(--v-ink), .11em .13em 0 rgba(64, 48, 36, .22); transform-origin: 50% 62%; }
 .cap span em { font-style: normal; color: #ffd76a; }
 .cap span i { font-style: normal; color: #ff9a9f; }
-.cap .sub { font-size: .36em; letter-spacing: .14em; -webkit-text-stroke-width: .2em; text-shadow: 0 .1em 0 var(--v-ink); margin-top: .25em; }
-.cap .bar { position: absolute; left: 50%; bottom: -.3em; height: .1em; background: var(--v-coral); border: .03em solid var(--v-ink); border-radius: .05em; transform: translateX(-50%); }
+.cap.slam::before { content: ""; position: absolute; z-index: -1; inset: -.13em -.24em -.17em; background: rgba(64, 48, 36, .94); clip-path: polygon(2% 7%, 100% 0, 96% 92%, 0 100%); transform: rotate(-1.5deg); }
+.cap .tick { position: absolute; width: .14em; height: .14em; background: var(--v-gold); border: .025em solid var(--v-ink); box-shadow: .035em .035em 0 var(--v-ink); }
+.cap .tick-a { left: -.38em; top: -.08em; }
+.cap .tick-b { right: -.3em; bottom: -.14em; background: var(--v-coral); }
 
 /* P2 探索层级 HUD */
 .v-hud { position: absolute; left: 28px; bottom: 28px; width: 262px; padding: 13px 15px 12px; border: 3px solid var(--v-brown); border-radius: 9px; background: var(--v-paper); box-shadow: 0 4px 0 #7b533a; transform-origin: 0 100%; }

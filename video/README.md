@@ -25,7 +25,7 @@
 | --- | --- |
 | 0–8s | 钩子：你的校园有多大？733 栋楼 · 3045 段路；放大一点，楼就长出来 |
 | 8–16s | 镜头越过四个层级，学院教学楼 → 宿舍 → 食堂运动场 → 其余，共 590 栋逐栋长出 |
-| 16–24s | 地标巡礼：南大门、毛泽东像、校史馆、青年园、爱因斯坦广场，逐一盖章 |
+| 16–24s | 地标巡礼：南大门、醉晚亭、校史馆、青年园、爱因斯坦广场，逐一盖章 |
 | 24–32s | 跟着松鼠沿真实路线从中心操场走到南大门（739 米），到达盖章「足迹 +1」 |
 | 32–40s | 写故事：发布「南大门的第一天」，获赞超过上一任，成为占领者 |
 | 40–48s | 被看见：地图上冒出别人的故事，有人路过点赞，足迹一路点亮 |
@@ -38,6 +38,7 @@ WORK=${WORK:-/tmp/vrender}; mkdir -p "$WORK"
 pnpm db:reset && pnpm start --port 3100      # 数据源
 node video/fetch-data.mjs                     # → video/launch/data.json + data.js
 GAME_VIDEO_DIR=video/launch/assets node scripts/game/build-map.mjs   # 2× 素材与矢量楼栋（默认产物不变）
+node video/refine-landmarks.mjs               # 青年园/爱因斯坦使用精致 PNG；视频移除指定地标
 node video/build-icons.mjs
 python3 video/audio/synth.py                  # → video/audio/bgm.wav（未纳入版本库）
 python3 video/subset-fonts.py --src <原始字体目录>   # 字体瘦身（改过文案后要重跑，必须从原始字体出发）
@@ -64,6 +65,8 @@ WORK=<过程目录> MASTER=<母版.mp4> bash video/rebuild.sh 16 24   # 重渲 +
 | 想改什么 | 改哪里 | 重渲范围 |
 | --- | --- | --- |
 | 大字文案、位置、出现时刻 | `video/launch/vfx.js` 的 `CAPS` | 该大字所在的时段 |
+| 大字入场/退场、斜切冲击底、错版阴影 | `video/launch/vfx.js` 的 `X.update`、`video/launch/comp.css` 的 `.cap` | 大字出现的全部时段（当前为 0–52 秒） |
+| 青年园与爱因斯坦的精致地标 | `video/refine-landmarks.mjs`、`video/launch/assets/labels.svg` | 8–52 秒 |
 | 镜头运动 | `video/launch/main.js` 的 `buildKeys()` | 受影响的时段（镜头是连续的，跨段要一起重渲） |
 | 楼栋弹出节奏、标签、气泡、路线 | `video/launch/world.js`、`timeline.js` | 受影响的时段 |
 | 地点卡、发布弹窗、手账里的文字 | `video/launch/ui.js`、`data.json` | 32–52 秒 |

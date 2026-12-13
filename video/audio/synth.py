@@ -469,7 +469,7 @@ for t_hit, ln in ((8.0, 1.6), (16.0, 1.8), (24.0, 1.6), (52.0, 2.0)):
     E(sfx_riser(ln), t_hit - ln, 0.2)
     E(sfx_impact(), t_hit, 0.5)
 # P3 地标：甩镜 + 盖章
-SHOTS = [("south-gate", 16.0, None), ("mao-statue", 17.0, 17.5), ("museum", 18.0, 18.5), ("youth-park", 19.0, 19.5), ("einstein", 20.0, 20.5)]
+SHOTS = [("south-gate", 16.0, None), ("zuiwan", 17.0, 17.5), ("museum", 18.0, 18.5), ("youth-park", 19.0, 19.5), ("einstein", 20.0, 20.5)]
 for i, (_, arrive, stamp) in enumerate(SHOTS):
     E(sfx_whoosh(0.34), arrive - 0.32, 0.34, (-0.3, 0.0, 0.2, -0.4, 0.5)[i])
     if stamp:
