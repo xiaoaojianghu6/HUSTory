@@ -4,6 +4,8 @@
 
 [A4 打印版海报（PDF）](docs/poster/hustory-poster-a4.pdf) · [源码与部署指南](#快速开始)
 
+**冰岩黑客松 2026 三等奖**（一等奖 1 队、二等奖 2 队、三等奖 3 队）
+
 > **HUSTory** = HUST + Story。
 > 游戏化探索，留下你的足迹，分享你的故事。
 > HUSTory，属于 HUSTer 的 Story。
